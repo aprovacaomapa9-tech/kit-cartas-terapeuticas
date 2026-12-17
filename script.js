@@ -19,7 +19,7 @@
    CRIADOR_REGISTRO    Profissão e registro, ex.: "Psicóloga · CRP 06/123456".
    ===================================================================== */
 const CONFIG = {
-  CHECKOUT_URL: "https://pay.exemplo.com/kit-cartas-terapeuticas",
+  CHECKOUT_URL: "https://pay.wiapy.com/9JpM9MAb2NV",
   PRECO: 19.90,
   PRECO_PARCELADO: "",
   VALORES_REFERENCIA: {
