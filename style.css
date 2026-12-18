@@ -425,3 +425,18 @@ mark { background: linear-gradient(transparent 58%, rgba(233, 180, 76, .55) 58%,
 .sticky-cta.is-visible { transform: translateY(0); visibility: visible; }
 @media (min-width: 900px) { .sticky-cta { display: none; } body.has-sticky { padding-bottom: 0; } }
 @media (prefers-reduced-motion: reduce) { .sticky-cta, .btn, .bonus, .faq summary::after { transition: none; } }
+
+/* ---------- Páginas legais (privacidade.html, termos.html) ---------- */
+.legal-top { background: var(--petroleo-3); padding: 14px var(--gutter); }
+.legal-top a { color: var(--linho); font-weight: 600; text-decoration: none; }
+.legal-top a:hover, .legal-top a:focus-visible { text-decoration: underline; }
+.legal-top :focus-visible { outline-color: #F2B48E; }
+.legal { padding-top: 40px; padding-bottom: 56px; }
+.legal h1 { font-size: 2.1rem; margin-bottom: .2em; }
+.legal h2 { font-size: 1.3rem; margin: 1.8em 0 .5em; }
+.legal__date { color: var(--texto-2); font-size: 15px; margin-top: 0; }
+.legal ul { padding-left: 1.2em; }
+.legal li { margin-bottom: .45em; }
+.legal a { color: var(--petroleo-2); }
+.legal-page .footer { padding-top: 0; }
+.legal-page .footer .container { padding-top: 24px; }
