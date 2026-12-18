@@ -118,15 +118,43 @@ const CONFIG = {
     }, { threshold: 0.15 }).observe(oferta);
   }
 
-  // Botões que levam à oferta: param com o botão de compra no centro da tela,
-  // com o preço logo acima (sem JS, o link #oferta continua funcionando).
+  // Botões que levam à oferta: param com o título "Tudo o que você leva hoje"
+  // logo abaixo da barra do topo e o botão de compra visível embaixo. Se a tela
+  // for baixa demais para os dois, o botão de compra tem prioridade.
+  // (Sem JS, o link #oferta continua funcionando.)
   const buyBtn = document.querySelector("#oferta .js-checkout");
-  if (buyBtn) {
+  const offerCard = document.querySelector("#oferta .offer");
+  if (buyBtn && offerCard) {
     const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const topbar = document.querySelector(".topbar");
+    const target = () => {
+      const barH = topbar ? topbar.getBoundingClientRect().height : 0;
+      const y = window.scrollY;
+      const cardTarget = offerCard.getBoundingClientRect().top + y - barH - 12;
+      const btnTarget = buyBtn.getBoundingClientRect().bottom + y + 20 - window.innerHeight;
+      return Math.round(Math.max(cardTarget, btnTarget));
+    };
+    let fixer = null;
+    const stopFixer = () => { clearInterval(fixer); fixer = null; };
+    // Se a pessoa mexer na tela durante a rolagem, não insistimos.
+    ["wheel", "touchstart", "keydown"].forEach((t) =>
+      window.addEventListener(t, stopFixer, { passive: true }));
     document.querySelectorAll('a[href="#oferta"]').forEach((a) => {
       a.addEventListener("click", (ev) => {
         ev.preventDefault();
-        buyBtn.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "center" });
+        stopFixer();
+        window.scrollTo({ top: target(), behavior: smooth ? "smooth" : "auto" });
+        // Imagens carregadas no caminho podem empurrar a oferta para baixo:
+        // quando a rolagem para, conferimos e corrigimos o ponto final.
+        let last = -1, still = 0, ticks = 0;
+        fixer = setInterval(() => {
+          const y = Math.round(window.scrollY);
+          if (++ticks > 40) return stopFixer();
+          if (y !== last) { last = y; still = 0; return; }
+          const t = target();
+          if (Math.abs(t - y) > 3) { window.scrollTo({ top: t, behavior: smooth ? "smooth" : "auto" }); still = 0; }
+          else if (++still >= 3) stopFixer();
+        }, 120);
         buyBtn.focus({ preventScroll: true });
         if (history.replaceState) history.replaceState(null, "", "#oferta");
       });
