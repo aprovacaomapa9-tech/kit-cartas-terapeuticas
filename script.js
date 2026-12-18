@@ -17,6 +17,7 @@
                        depois da data, ele simplesmente some.
    CRIADOR_NOME        Nome que assina a seção "Por que este kit existe".
    CRIADOR_REGISTRO    Profissão e registro, ex.: "Psicóloga · CRP 06/123456".
+                       Deixe "" para não mostrar a linha.
    ===================================================================== */
 const CONFIG = {
   CHECKOUT_URL: "https://pay.wiapy.com/9JpM9MAb2NV",
@@ -31,8 +32,8 @@ const CONFIG = {
   DIAS_GARANTIA: 7,
   MOSTRAR_DEPOIMENTOS: false,
   PRAZO_OFERTA: "",
-  CRIADOR_NOME: "[Nome de quem criou]",
-  CRIADOR_REGISTRO: "[Profissão · Registro profissional]"
+  CRIADOR_NOME: "Equipe Kit Cartas Terapêuticas",
+  CRIADOR_REGISTRO: ""
 };
 /* ===================== fim das variáveis editáveis ==================== */
 
@@ -52,6 +53,7 @@ const CONFIG = {
   setText("[data-dias]", String(CONFIG.DIAS_GARANTIA));
   setText("[data-criador-nome]", CONFIG.CRIADOR_NOME);
   setText("[data-criador-registro]", CONFIG.CRIADOR_REGISTRO);
+  document.querySelectorAll("[data-criador-registro]").forEach((el) => { el.hidden = !CONFIG.CRIADOR_REGISTRO; });
   setText("[data-ano]", String(new Date().getFullYear()));
 
   $$("[data-parcelado]").forEach((el) => {
