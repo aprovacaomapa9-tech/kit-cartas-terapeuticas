@@ -117,4 +117,19 @@ const CONFIG = {
       update();
     }, { threshold: 0.15 }).observe(oferta);
   }
+
+  // Botões que levam à oferta: param com o botão de compra no centro da tela,
+  // com o preço logo acima (sem JS, o link #oferta continua funcionando).
+  const buyBtn = document.querySelector("#oferta .js-checkout");
+  if (buyBtn) {
+    const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.querySelectorAll('a[href="#oferta"]').forEach((a) => {
+      a.addEventListener("click", (ev) => {
+        ev.preventDefault();
+        buyBtn.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "center" });
+        buyBtn.focus({ preventScroll: true });
+        if (history.replaceState) history.replaceState(null, "", "#oferta");
+      });
+    });
+  }
 })();
